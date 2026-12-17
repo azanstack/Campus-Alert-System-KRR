@@ -1,0 +1,62 @@
+{
+ "T03": {
+  "desc": "Presence after hours, no badge",
+  "row": {
+   "normal": "ALERT-MEDIUM",
+   "sensor_occupied": "NO-ALERT (REVIEW)",
+   "light_on": "NO-ALERT (REVIEW)",
+   "co2_high": "ALERT-MEDIUM",
+   "badge_scan": "NO-ALERT (REVIEW)",
+   "door_forced": "ALERT-MEDIUM (REVIEW)",
+   "camera_online": "ALERT-MEDIUM"
+  }
+ },
+ "T04": {
+  "desc": "Restricted zone presence after hours",
+  "row": {
+   "normal": "ALERT-HIGH",
+   "sensor_occupied": "NO-ALERT (REVIEW)",
+   "light_on": "NO-ALERT (REVIEW)",
+   "co2_high": "ALERT-HIGH",
+   "badge_scan": "ALERT-HIGH (REVIEW)",
+   "door_forced": "ALERT-HIGH (REVIEW)",
+   "camera_online": "ALERT-HIGH"
+  }
+ },
+ "T05": {
+  "desc": "Forced door at night",
+  "row": {
+   "normal": "ALERT-HIGH",
+   "sensor_occupied": "ALERT-HIGH",
+   "light_on": "ALERT-HIGH",
+   "co2_high": "ALERT-HIGH",
+   "badge_scan": "ALERT-HIGH (REVIEW)",
+   "door_forced": "NO-ALERT (REVIEW)",
+   "camera_online": "ALERT-HIGH"
+  }
+ },
+ "T07": {
+  "desc": "Lights left on in empty room",
+  "row": {
+   "normal": "ALERT-LOW",
+   "sensor_occupied": "NO-ALERT (REVIEW)",
+   "light_on": "NO-ALERT",
+   "co2_high": "ALERT-LOW",
+   "badge_scan": "ALERT-LOW (REVIEW)",
+   "door_forced": "ALERT-LOW (REVIEW)",
+   "camera_online": "ALERT-LOW"
+  }
+ },
+ "T12": {
+  "desc": "Badge scan overrides unauthorised rule",
+  "row": {
+   "normal": "NO-ALERT",
+   "sensor_occupied": "NO-ALERT",
+   "light_on": "NO-ALERT",
+   "co2_high": "NO-ALERT",
+   "badge_scan": "NO-ALERT (REVIEW)",
+   "door_forced": "NO-ALERT (REVIEW)",
+   "camera_online": "NO-ALERT"
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "sens": {
+  "light>50": {
+   "NO-ALERT": 2589,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2
+  },
+  "light>100": {
+   "NO-ALERT": 2589,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2
+  },
+  "light>150": {
+   "NO-ALERT": 2589,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2
+  },
+  "light>250": {
+   "NO-ALERT": 2586,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "NO-ALERT (REVIEW)": 3,
+   "ALERT-MEDIUM (REVIEW)": 2
+  },
+  "light>350": {
+   "NO-ALERT": 2567,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "NO-ALERT (REVIEW)": 22,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2
+  },
+  "co2>500": {
+   "NO-ALERT": 2589,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2
+  },
+  "co2>600": {
+   "NO-ALERT": 2589,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2
+  },
+  "co2>700": {
+   "NO-ALERT": 2589,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2
+  },
+  "co2>900": {
+   "NO-ALERT": 2588,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2,
+   "NO-ALERT (REVIEW)": 1
+  },
+  "co2>1100": {
+   "NO-ALERT": 2588,
+   "ALERT-HIGH": 38,
+   "ALERT-MEDIUM": 28,
+   "ALERT-HIGH (REVIEW)": 8,
+   "ALERT-MEDIUM (REVIEW)": 2,
+   "NO-ALERT (REVIEW)": 1
+  }
+ },
+ "base": {
+  "baseline": 12,
+  "system": 76,
+  "both": 12,
+  "baseline_only": 0,
+  "system_only": 64
+ },
+ "authorised_after_hours": 0,
+ "after_hours_total": 1440
+}

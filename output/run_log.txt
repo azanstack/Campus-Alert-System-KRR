@@ -1,0 +1,132 @@
+DATA SOURCE : SYNTHETIC STAND-IN (same schema as UCI Occupancy Detection)
+RECORDS     : 2665
+SIMULATED   : door/badge/camera/zone columns are SIMULATED
+
+=== KNOWLEDGE BASE ===
+R01 [p5] IF sensor_occupied AND light_on THEN presence_confirmed
+R02 [p5] IF sensor_occupied AND co2_high THEN presence_confirmed
+R03 [p6] IF badge_scan THEN presence_confirmed
+R04 [p5] IF NOT sensor_occupied AND NOT light_on AND NOT badge_scan THEN room_empty
+R05 [p8] IF presence_confirmed AND after_hours AND NOT badge_scan THEN unauthorised_presence
+R06 [p9] IF door_forced THEN intrusion_suspected
+R07 [p9] IF door_forced AND room_empty THEN intrusion_suspected
+R08 [p9] IF presence_confirmed AND restricted_zone AND after_hours THEN restricted_breach
+R09 [p2] IF light_on AND NOT sensor_occupied THEN energy_anomaly
+R10 [p4] IF sensor_occupied AND NOT light_on AND NOT co2_high THEN sensor_conflict
+R11 [p3] IF co2_unreliable THEN evidence_degraded
+R12 [p3] IF light_unreliable THEN evidence_degraded
+R13 [p3] IF NOT camera_online THEN evidence_degraded
+R14 [p10] IF restricted_breach THEN alert_high
+R15 [p10] IF intrusion_suspected AND after_hours THEN alert_high
+R16 [p7] IF unauthorised_presence THEN alert_medium
+R17 [p7] IF intrusion_suspected AND NOT after_hours THEN alert_medium
+R18 [p2] IF energy_anomaly THEN alert_low
+R19 [p4] IF sensor_conflict THEN needs_review
+R20 [p4] IF evidence_degraded AND alert_medium THEN needs_review
+R21 [p4] IF evidence_degraded AND alert_high THEN needs_review
+
+Total rules: 21
+
+=== TEST CASES ===
+T01 Normal daytime class, badge scan
+    expected=NO-ALERT  got=NO-ALERT  -> PASS
+    fired=['R03']
+T02 Empty room at night, all quiet
+    expected=NO-ALERT  got=NO-ALERT  -> PASS
+    fired=['R04']
+T03 Presence after hours, no badge
+    expected=ALERT-MEDIUM  got=ALERT-MEDIUM  -> PASS
+    fired=['R01', 'R05', 'R16']
+T04 Restricted zone presence after hours
+    expected=ALERT-HIGH  got=ALERT-HIGH  -> PASS
+    fired=['R01', 'R08', 'R14', 'R05', 'R16']
+T05 Forced door at night
+    expected=ALERT-HIGH  got=ALERT-HIGH  -> PASS
+    fired=['R06', 'R15', 'R04']
+T06 Forced door during hours
+    expected=ALERT-MEDIUM  got=ALERT-MEDIUM  -> PASS
+    fired=['R06', 'R17', 'R04']
+T07 Lights left on in empty room
+    expected=ALERT-LOW  got=ALERT-LOW  -> PASS
+    fired=['R09', 'R18']
+T08 CO2 sensor unreliable, presence after hours
+    expected=ALERT-MEDIUM (REVIEW)  got=ALERT-MEDIUM (REVIEW)  -> PASS
+    fired=['R01', 'R05', 'R16', 'R11', 'R20']
+T09 Light AND CO2 unknown, sensor says occupied
+    expected=NO-ALERT (REVIEW)  got=NO-ALERT (REVIEW)  -> PASS
+    fired=['R11']
+T10 Sensor conflict (occupied, dark, low CO2)
+    expected=NO-ALERT (REVIEW)  got=NO-ALERT (REVIEW)  -> PASS
+    fired=['R10', 'R19']
+T11 Camera offline + restricted breach
+    expected=ALERT-HIGH (REVIEW)  got=ALERT-HIGH (REVIEW)  -> PASS
+    fired=['R01', 'R08', 'R14', 'R05', 'R16', 'R13', 'R20']
+T12 Badge scan overrides unauthorised rule
+    expected=NO-ALERT  got=NO-ALERT  -> PASS
+    fired=['R03']
+T13 Forced door, restricted, night, camera off
+    expected=ALERT-HIGH (REVIEW)  got=ALERT-HIGH (REVIEW)  -> PASS
+    fired=['R06', 'R15', 'R04', 'R13', 'R21']
+T14 Unknown badge feed, presence after hours
+    expected=NO-ALERT (REVIEW)  got=NO-ALERT (REVIEW)  -> PASS
+    fired=['R01']
+
+SUMMARY: 14/14 tests passed
+
+=== EXPLANATION DEMOS ===
+
+[T04] Restricted zone presence after hours -> ALERT-HIGH
+WHY:
+alert_high because R14 (ALERT: high): restricted_breach
+  restricted_breach because R08 (Restricted-zone presence): presence_confirmed, restricted_zone, after_hours
+    presence_confirmed because R01 (Presence confirmed): sensor_occupied, light_on
+
+[T03] Presence after hours, no badge -> ALERT-MEDIUM
+WHY:
+alert_medium because R16 (ALERT: medium): unauthorised_presence
+  unauthorised_presence because R05 (Unexpected activity): presence_confirmed, after_hours, NOT badge_scan
+    presence_confirmed because R01 (Presence confirmed): sensor_occupied, light_on
+
+[T08] CO2 sensor unreliable, presence after hours -> ALERT-MEDIUM (REVIEW)
+WHY:
+alert_medium because R16 (ALERT: medium): unauthorised_presence
+  unauthorised_presence because R05 (Unexpected activity): presence_confirmed, after_hours, NOT badge_scan
+    presence_confirmed because R01 (Presence confirmed): sensor_occupied, light_on
+
+[T07] Lights left on in empty room -> ALERT-LOW
+WHY:
+alert_low because R18 (ALERT: low (energy)): energy_anomaly
+  energy_anomaly because R09 (Lights on in empty room): light_on, NOT sensor_occupied
+
+WHY-NOT alert_high for T03:
+R14 not applicable: restricted_breach=False (needs True) -> FAILS
+R15 not applicable: intrusion_suspected=False (needs True) -> FAILS; after_hours=True (needs True) -> ok
+COUNTERFACTUAL for T03 (to reach alert_high): {'door_forced': True}
+COUNTERFACTUAL for T02 (to reach alert_high): {'door_forced': True}
+
+=== DATASET RUN ===
+Decision distribution:
+decision
+NO-ALERT                 2589
+ALERT-HIGH                 38
+ALERT-MEDIUM               28
+ALERT-HIGH (REVIEW)         8
+ALERT-MEDIUM (REVIEW)       2
+
+Records flagged for human review: 10 (0.4%)
+Records with unreliable/missing evidence: 140
+Rule firing frequency:
+R04    1561
+R03     927
+R01     147
+R13     144
+R11      67
+R12      50
+R06      42
+R08      34
+R14      34
+R17      30
+R15      12
+R21       8
+R20       2
+R02       1

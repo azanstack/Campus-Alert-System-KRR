@@ -1,0 +1,32 @@
+{
+ "source": "SYNTHETIC STAND-IN (same schema as UCI Occupancy Detection)",
+ "records": 2665,
+ "rules": 21,
+ "tests": 14,
+ "passed": 14,
+ "dist": {
+  "NO-ALERT": 2589,
+  "ALERT-HIGH": 38,
+  "ALERT-MEDIUM": 28,
+  "ALERT-HIGH (REVIEW)": 8,
+  "ALERT-MEDIUM (REVIEW)": 2
+ },
+ "review": 10,
+ "degraded": 140,
+ "fire": {
+  "R04": 1561,
+  "R03": 927,
+  "R01": 147,
+  "R13": 144,
+  "R11": 67,
+  "R12": 50,
+  "R06": 42,
+  "R08": 34,
+  "R14": 34,
+  "R17": 30,
+  "R15": 12,
+  "R21": 8,
+  "R20": 2,
+  "R02": 1
+ }
+}
